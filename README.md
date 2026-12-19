@@ -43,6 +43,14 @@ React waits for server confirmation before updating the list. A lost response ma
 
 ## Delivery notes
 
-Implementation and verification took approximately 9 minutes with AI assistance, excluding planning. The local workflow finished before the one-hour checkpoint. Both queues, filtering, decisions, persistence and failure handling work. The remaining submission step is to publish and share the repository. Authentication, bulk actions, undo, notifications and deployment are outside the exercise.
+Implementation and verification took approximately 1hr 34 minutes with AI assistance, excluding planning. The local workflow finished before the one-hour checkpoint. Both queues, filtering, decisions, persistence and failure handling work.
 
-Codex generated the Laravel endpoints, React interface and tests. Verification included five passing tests with 21 assertions, a production build and Chrome checks at desktop and mobile widths. The browser test simulated an HTTP 500, checked that the original status remained visible, then confirmed a successful decision after reload. The initial React plugin choice required a newer Vite version, so the project uses the compatible plugin major version 5 with Vite 7.
+The project scaffolding and database migrations were created with the assistance of Codex.
+Project setup and migration generation were performed using Codex.
+Codex was used to initialise the project and generate the required database migrations. I also used codex to write the tests.
+
+I reviewed all AI-generated codes carefully, tested locally, and refined where necessary. I used AI in this project as a productivity tool, final responsibility for correctness and meeting the requirements were ensured by me.
+
+One technical decision I made is I implemented atomic database updates to ensure an application can only transition from New to either Shortlisted or Declined once. This prevents duplicate submissions, simultaneous requests, or stale browser tabs from overwriting an existing decision.
+
+If an application has already been reviewed, the API returns a 409 Conflict response. I chose this approach because it protects data integrity, prevents race conditions, and keeps the implementation simple and efficient without introducing unnecessary complexity.
